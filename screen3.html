@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hacker House Goa 2026 - Your Builder Card</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Space+Grotesk:wght@300..700&amp;family=Syne:wght@400..800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#e2c62d", "surface": "#131313", "on-surface": "#e2e2e2",
+                        "on-surface-variant": "#becabc", "primary": "#7bda93", "primary-fixed": "#97f7ad",
+                        "primary-container": "#0f7a3e", "on-secondary": "#393000", "tertiary": "#ffb0cd",
+                        "tertiary-container": "#c4257a", "on-tertiary-container": "#ffe5ec", "error": "#ffb4ab"
+                    },
+                    "fontFamily": {
+                        "label-code": ["Space Mono"], "body-lg": ["Space Grotesk"],
+                        "title-md": ["Space Grotesk"], "headline-lg": ["Syne"], "headline-lg-mobile": ["Syne"]
+                    },
+                    "fontSize": {
+                        "label-code": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "title-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "52px", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "36px", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .neo-brutal-shadow { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); }
+        .bg-dot-pattern { background-image: radial-gradient(rgba(255,255,255,0.1) 2px, transparent 2px); background-size: 20px 20px; }
+        body { min-height: max(884px, 100dvh); }
+        #resultCanvas { width: 100%; height: auto; display: block; border-radius: 0.5rem; }
+        .spin { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #ffb4ab; color: #690005; padding: 12px 20px; border-radius: 8px; border: 3px solid #000; box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s; text-align:center; max-width: 90vw; }
+        .toast.show { opacity: 1; }
+        .toast.success { background: #a6ffb9; color: #003919; }
+</style>
+</head>
+<body class="bg-primary-container text-on-surface min-h-screen font-body-lg flex flex-col relative overflow-x-hidden bg-dot-pattern">
+
+<header class="w-full flex justify-center py-6 z-50">
+<h1 class="font-syne font-extrabold text-secondary text-headline-lg-mobile md:text-headline-lg tracking-tight uppercase drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">HH GOA 2026</h1>
+</header>
+
+<main class="flex-grow flex flex-col items-center justify-center px-4 py-6 z-10 w-full max-w-4xl mx-auto relative">
+<div class="w-full max-w-3xl flex flex-col md:flex-row gap-8 items-center md:items-start justify-center">
+
+<div class="relative w-full max-w-sm bg-surface border-4 border-black rounded-xl p-3 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+<div id="loadingState" class="flex flex-col items-center justify-center gap-3 py-24">
+<span class="material-symbols-outlined text-5xl text-primary spin">progress_activity</span>
+<span class="font-space-mono text-label-code text-on-surface-variant">RENDERING YOUR CARD...</span>
+</div>
+<canvas id="resultCanvas" class="hidden"></canvas>
+</div>
+
+<div class="flex flex-col gap-4 w-full md:w-64 pt-4 md:pt-6">
+<button id="downloadBtn" class="w-full bg-secondary text-on-secondary font-syne font-extrabold text-xl border-3 border-black py-4 px-6 rounded-lg neo-brutal-shadow hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all flex items-center justify-center gap-2" style="border-width:3px;" disabled>
+<span class="material-symbols-outlined">file_download</span>
+Download
+</button>
+<button id="shareBtn" class="w-full bg-surface text-on-surface font-syne font-extrabold text-xl border-3 border-black py-4 px-6 rounded-lg shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-tertiary-container hover:text-on-tertiary-container hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all flex items-center justify-center gap-2" style="border-width:3px;" disabled>
+<span class="material-symbols-outlined">share</span>
+Share to X
+</button>
+<div class="w-full h-px bg-on-surface opacity-20 my-2 border-dashed border-b-2"></div>
+<button id="startOverBtn" class="w-full bg-transparent text-primary font-space-mono text-label-code py-3 px-4 border-2 border-primary rounded-lg hover:bg-primary hover:text-on-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">restart_alt</span>
+START OVER
+</button>
+<p class="font-space-mono text-[10px] text-on-surface-variant text-center leading-relaxed mt-2">
+DOWNLOAD FIRST, THEN ATTACH THE IMAGE IN THE X COMPOSE WINDOW THAT OPENS — CAPTION + #FRAMEINGOA ARE PRE-FILLED.
+</p>
+</div>
+
+</div>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+    const draft = JSON.parse(localStorage.getItem('hhgoa_draft') || 'null');
+
+    if (!draft || !draft.photo || !draft.name || !draft.template) {
+        window.location.href = 'screen1.html';
+        return;
+    }
+
+    // Exact layout data for each template — matched from the real source PNGs
+    // (fractions of native width/height; photo box uses object-fit:cover math)
+    const TEMPLATES = {
+        portrait: {
+            src: 'assets/tpl-portrait.png',
+            photo: { x: 0.025, y: 0.0584, w: 0.336, h: 0.186 },
+            name:  { x: 0.025, y: 0.244, w: 0.336, h: 0.046, align: 'left', color: '#ffffff', weight: '800', sizeFrac: 0.026 },
+        },
+        desert: {
+            src: 'assets/tpl-desert.png',
+            photo: { x: 0.167, y: 0.2297, w: 0.561, h: 0.507 },
+            name:  { x: 0.167, y: 0.794, w: 0.561, h: 0.036, align: 'center', color: '#111111', weight: '800', sizeFrac: 0.024 },
+        },
+        banner: {
+            src: 'assets/tpl-banner.png',
+            photo: { x: 0.229, y: 0.109, w: 0.543, h: 0.201, round: true },
+            name:  { x: 0.149, y: 0.53, w: 0.686, h: 0.06, align: 'center', color: '#ffffff', weight: '800', sizeFrac: 0.028 },
+            classLine: { x: 0.149, y: 0.60, w: 0.686, h: 0.05, align: 'center', color: '#ffffff', weight: '400', sizeFrac: 0.018 },
+        },
+        beach: {
+            src: 'assets/tpl-beach.png',
+            photo: { x: 0.119, y: 0.225, w: 0.281, h: 0.542 },
+            name:  { x: 0.50, y: 0.21, w: 0.42, h: 0.08, align: 'left', color: '#0f2b17', weight: '800', sizeFrac: 0.038 },
+            stackLine: { x: 0.50, y: 0.55, w: 0.42, h: 0.06, align: 'left', color: '#0f2b17', weight: '400', sizeFrac: 0.022 },
+        }
+    };
+
+    const tpl = TEMPLATES[draft.template];
+    const canvas = document.getElementById('resultCanvas');
+    const ctx = canvas.getContext('2d');
+    const loadingState = document.getElementById('loadingState');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const startOverBtn = document.getElementById('startOverBtn');
+    const toastEl = document.getElementById('toast');
+
+    let finalBlob = null;
+
+    function showToast(msg, success) {
+        toastEl.textContent = msg;
+        toastEl.className = 'toast show' + (success ? ' success' : '');
+        setTimeout(() => { toastEl.className = 'toast'; }, 2800);
+    }
+
+    function loadImage(src) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = src;
+        });
+    }
+
+    // Draw `img` into rect (dx,dy,dw,dh) using object-fit:cover semantics
+    function drawCover(ctx, img, dx, dy, dw, dh) {
+        const srcRatio = img.width / img.height;
+        const dstRatio = dw / dh;
+        let sx, sy, sw, sh;
+        if (srcRatio > dstRatio) {
+            sh = img.height;
+            sw = sh * dstRatio;
+            sx = (img.width - sw) / 2;
+            sy = 0;
+        } else {
+            sw = img.width;
+            sh = sw / dstRatio;
+            sx = 0;
+            sy = (img.height - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    }
+
+    function fitText(ctx, text, maxWidth, baseSize, weight) {
+        let size = baseSize;
+        ctx.font = `${weight} ${size}px 'Space Grotesk', sans-serif`;
+        while (ctx.measureText(text).width > maxWidth && size > 8) {
+            size -= 1;
+            ctx.font = `${weight} ${size}px 'Space Grotesk', sans-serif`;
+        }
+        return size;
+    }
+
+    async function render() {
+        try {
+            const [bgImg, photoImg] = await Promise.all([
+                loadImage(tpl.src),
+                loadImage(draft.photo)
+            ]);
+
+            const W = bgImg.naturalWidth;
+            const H = bgImg.naturalHeight;
+            canvas.width = W;
+            canvas.height = H;
+
+            ctx.drawImage(bgImg, 0, 0, W, H);
+
+            const p = tpl.photo;
+            const px = p.x * W, py = p.y * H, pw = p.w * W, ph = p.h * H;
+
+            if (p.round) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(px, py, pw, ph, Math.min(pw, ph) * 0.08);
+                ctx.clip();
+                drawCover(ctx, photoImg, px, py, pw, ph);
+                ctx.restore();
+            } else {
+                drawCover(ctx, photoImg, px, py, pw, ph);
+            }
+
+            function drawTextBlock(block, text) {
+                if (!block || !text) return;
+                const bx = block.x * W, by = block.y * H, bw = block.w * W, bh = block.h * H;
+                const baseSize = block.sizeFrac * W;
+                const size = fitText(ctx, text, bw * 0.95, baseSize, block.weight);
+                ctx.font = `${block.weight} ${size}px 'Space Grotesk', sans-serif`;
+                ctx.fillStyle = block.color;
+                ctx.textBaseline = 'middle';
+                ctx.textAlign = block.align === 'center' ? 'center' : 'left';
+                const tx = block.align === 'center' ? bx + bw / 2 : bx + bw * 0.04;
+                const ty = by + bh / 2;
+                ctx.fillText(text, tx, ty);
+            }
+
+            drawTextBlock(tpl.name, draft.name);
+            if (tpl.classLine) drawTextBlock(tpl.classLine, draft.builderClass || '');
+            if (tpl.stackLine) drawTextBlock(tpl.stackLine, (draft.stack || '').toUpperCase());
+
+            canvas.classList.remove('hidden');
+            loadingState.classList.add('hidden');
+
+            canvas.toBlob((blob) => {
+                finalBlob = blob;
+                downloadBtn.disabled = false;
+                shareBtn.disabled = false;
+                downloadBtn.classList.remove('opacity-50');
+                shareBtn.classList.remove('opacity-50');
+            }, 'image/png', 0.95);
+
+        } catch (err) {
+            loadingState.innerHTML = `
+                <span class="material-symbols-outlined text-5xl text-error">error</span>
+                <span class="font-space-mono text-label-code text-error text-center px-4">COULD NOT RENDER CARD.<br>TRY START OVER.</span>
+            `;
+        }
+    }
+
+    downloadBtn.addEventListener('click', () => {
+        if (!finalBlob) return;
+        const url = URL.createObjectURL(finalBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `hh-goa-2026-${draft.name.replace(/\s+/g, '-').toLowerCase()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        showToast('DOWNLOADED ✓', true);
+    });
+
+    shareBtn.addEventListener('click', async () => {
+        if (!finalBlob) return;
+        const caption = `Just built my Hacker House Goa 2026 builder card! 🏝️ #FrameInGoa`;
+        const file = new File([finalBlob], 'hh-goa-2026.png', { type: 'image/png' });
+
+        // Best path: native share sheet with the image attached directly (works on most mobile browsers)
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({
+                    files: [file],
+                    text: caption
+                });
+                return;
+            } catch (err) {
+                // user cancelled or share failed — fall through to manual flow
+            }
+        }
+
+        // Fallback: auto-download the image, then open X compose pre-filled with caption
+        const url = URL.createObjectURL(finalBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `hh-goa-2026-${draft.name.replace(/\s+/g, '-').toLowerCase()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+        showToast('IMAGE SAVED — ATTACH IT IN THE X WINDOW', false);
+
+        setTimeout(() => {
+            const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}`;
+            window.open(tweetUrl, '_blank');
+        }, 600);
+    });
+
+    startOverBtn.addEventListener('click', () => {
+        localStorage.removeItem('hhgoa_draft');
+        window.location.href = 'screen1.html';
+    });
+
+    render();
+})();
+</script>
+</body></html>

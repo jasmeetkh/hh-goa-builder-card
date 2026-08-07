@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hacker House Goa 2026 - Upload &amp; Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@700&amp;family=Syne:wght@800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container-low": "#1b1b1b",
+                        "surface-bright": "#393939",
+                        "on-primary": "#003919",
+                        "on-secondary-fixed-variant": "#524600",
+                        "on-secondary-container": "#483d00",
+                        "secondary": "#e2c62d",
+                        "on-primary-fixed": "#00210c",
+                        "inverse-on-surface": "#303030",
+                        "outline-variant": "#3f493f",
+                        "surface-dim": "#131313",
+                        "secondary-fixed-dim": "#e2c62d",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#97f7ad",
+                        "secondary-container": "#c1a800",
+                        "on-tertiary-fixed-variant": "#8c0053",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary": "#640039",
+                        "on-surface-variant": "#becabc",
+                        "tertiary": "#ffb0cd",
+                        "on-tertiary-container": "#ffe5ec",
+                        "primary-container": "#0f7a3e",
+                        "on-surface": "#e2e2e2",
+                        "primary": "#7bda93",
+                        "tertiary-fixed-dim": "#ffb0cd",
+                        "on-background": "#e2e2e2",
+                        "outline": "#889488",
+                        "surface-variant": "#353535",
+                        "on-primary-container": "#a6ffb9",
+                        "primary-fixed-dim": "#7bda93",
+                        "inverse-primary": "#006d35",
+                        "surface": "#131313",
+                        "on-secondary": "#393000",
+                        "tertiary-fixed": "#ffd9e4",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#1f1f1f",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#7bda93",
+                        "on-secondary-fixed": "#211b00",
+                        "on-primary-fixed-variant": "#005226",
+                        "secondary-fixed": "#ffe24c",
+                        "background": "#131313",
+                        "tertiary-container": "#c4257a",
+                        "on-tertiary-fixed": "#3e0022",
+                        "surface-container-highest": "#353535"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "label-code": ["Space Mono"],
+                        "body-sm": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "display-lg": ["Syne"],
+                        "title-md": ["Space Grotesk"],
+                        "headline-lg": ["Syne"],
+                        "headline-lg-mobile": ["Syne"]
+                    },
+                    "fontSize": {
+                        "label-code": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "display-lg": ["84px", { "lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "title-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "52px", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "36px", "fontWeight": "800" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Neo-Brutalist utilities */
+        .brutal-border { border: 3px solid #000; }
+        .brutal-shadow { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); }
+        .brutal-shadow-hover:hover { box-shadow: 0px 0px 0px 0px rgba(0,0,0,1); transform: translate(4px, 4px); }
+        .brutal-shadow-sm { box-shadow: 2px 2px 0px 0px rgba(0,0,0,1); }
+
+        .bg-halftone {
+            background-image: radial-gradient(circle, #000 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+
+        .barcode-bg {
+            background: repeating-linear-gradient(
+                90deg,
+                #000,
+                #000 2px,
+                transparent 2px,
+                transparent 4px
+            );
+        }
+
+        body { min-height: max(884px, 100dvh); }
+
+        .upload-zone.has-image { border-style: solid; }
+        .upload-zone.drag-over { border-color: #e2c62d; background-color: rgba(226,198,45,0.15); }
+
+        .error-shake { animation: shake 0.4s; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .toast {
+            position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+            background: #ffb4ab; color: #690005; padding: 12px 20px; border-radius: 8px;
+            border: 3px solid #000; box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+            font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700;
+            z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.2s, bottom 0.2s;
+        }
+        .toast.show { opacity: 1; bottom: 100px; }
+        @media (min-width: 768px) {
+            .toast { bottom: 30px; }
+            .toast.show { bottom: 40px; }
+        }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-lg overflow-x-hidden relative">
+<div class="fixed inset-0 pointer-events-none bg-primary opacity-20 z-0"></div>
+<div class="fixed inset-0 pointer-events-none bg-halftone opacity-10 z-0"></div>
+<div class="fixed top-0 left-0 w-full h-2 barcode-bg opacity-30 z-40"></div>
+
+<header class="hidden md:flex justify-between items-center w-full px-margin-desktop py-4 bg-surface dark:bg-surface docked full-width top-0 border-b-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-50 sticky">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-secondary-container hover:text-on-secondary-container transition-colors brutal-border rounded-xl">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">menu</span>
+</button>
+<h1 class="font-syne font-extrabold text-secondary dark:text-secondary-fixed text-headline-lg-mobile tracking-tighter">HH GOA 2026</h1>
+</div>
+<button class="p-2 hover:bg-secondary-container hover:text-on-secondary-container transition-colors brutal-border rounded-xl">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">qr_code_2</span>
+</button>
+</header>
+
+<header class="flex md:hidden justify-between items-center w-full px-margin-mobile py-4 bg-surface dark:bg-surface docked full-width top-0 border-b-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-50 sticky">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-secondary-container hover:text-on-secondary-container transition-colors brutal-border rounded-lg">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">menu</span>
+</button>
+</div>
+<h1 class="font-syne font-extrabold text-secondary dark:text-secondary-fixed text-title-md tracking-tighter text-center flex-1">HH GOA</h1>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-secondary-container hover:text-on-secondary-container transition-colors brutal-border rounded-lg">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">qr_code_2</span>
+</button>
+</div>
+</header>
+
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-gutter pb-32 md:pb-gutter relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+
+<div class="lg:col-span-5 flex flex-col gap-unit sticky top-24">
+<div class="bg-surface-container rounded-xl brutal-border brutal-shadow p-6 relative overflow-hidden group border-on-surface">
+<div class="absolute top-0 right-0 w-16 h-full barcode-bg opacity-20 transform translate-x-8 -skew-x-12"></div>
+<h2 class="font-syne text-headline-lg-mobile text-primary mb-2 relative z-10">UPLOAD AVATAR</h2>
+<p class="font-space-mono text-label-code text-on-surface-variant mb-6 relative z-10">JPG/PNG/HEIC MAX 5MB.</p>
+
+<input type="file" id="fileInput" accept="image/jpeg,image/png,image/heic,image/heif" class="hidden"/>
+
+<div id="uploadZone" class="upload-zone relative w-full aspect-square md:aspect-[4/3] bg-surface-dim rounded-lg border-2 border-dashed border-primary hover:border-solid hover:bg-primary-container transition-all cursor-pointer flex flex-col items-center justify-center group/upload overflow-hidden">
+<img id="previewImg" class="absolute inset-0 w-full h-full object-cover z-20 hidden" alt="Uploaded preview"/>
+<div id="uploadPrompt" class="z-10 flex flex-col items-center gap-4 text-center p-4">
+<div class="w-20 h-20 bg-secondary rounded-full brutal-border brutal-shadow-sm flex items-center justify-center group-hover/upload:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-on-secondary">add_a_photo</span>
+</div>
+<span class="font-space-mono text-label-code text-on-surface">TAP OR DRAG TO UPLOAD</span>
+</div>
+<button id="removeBtn" class="hidden absolute top-3 right-3 z-30 bg-error text-on-error w-9 h-9 rounded-full brutal-border brutal-shadow-sm items-center justify-center">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<p id="fileStatus" class="font-space-mono text-label-code text-on-surface-variant mt-3 relative z-10"></p>
+</div>
+
+<div class="hidden lg:flex items-center justify-center mt-8">
+<span class="font-space-mono text-label-code text-on-surface-variant transform -rotate-90 origin-left tracking-[0.5em] opacity-50 absolute left-4 bottom-32">BUILDER // IDENTITY</span>
+</div>
+</div>
+
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="bg-surface rounded-xl brutal-border brutal-shadow p-6 md:p-8 relative overflow-hidden border-on-surface">
+<span class="material-symbols-outlined absolute -bottom-8 -right-8 text-[120px] text-primary opacity-10 pointer-events-none">eco</span>
+<h2 class="font-syne text-headline-lg-mobile text-secondary mb-8 border-b-4 border-surface-container-highest pb-4 inline-block">HACKER DETAILS</h2>
+<form id="detailsForm" class="flex flex-col gap-6 relative z-10">
+<div class="flex flex-col gap-2">
+<label class="font-space-mono text-label-code text-primary uppercase" for="name">Handler / Name</label>
+<input class="w-full bg-surface-bright text-on-surface p-4 rounded-lg brutal-border focus:outline-none focus:border-tertiary focus:ring-0 transition-colors font-body-lg" id="name" placeholder="e.g. Satoshi_N" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-space-mono text-label-code text-primary uppercase" for="email">Comms (Email)</label>
+<input class="w-full bg-surface-bright text-on-surface p-4 rounded-lg brutal-border focus:outline-none focus:border-tertiary focus:ring-0 transition-colors font-body-lg" id="email" placeholder="hacker@goa.house" type="email"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-space-mono text-label-code text-primary uppercase" for="stack">Primary Stack</label>
+<div class="relative">
+<select class="w-full bg-surface-bright text-on-surface p-4 rounded-lg brutal-border appearance-none focus:outline-none focus:border-tertiary focus:ring-0 transition-colors font-body-lg" id="stack">
+<option disabled="" selected="" value="">Select your weapon...</option>
+<option value="frontend">Frontend Alchemist (React/Vue)</option>
+<option value="backend">Backend Sorcerer (Node/Rust)</option>
+<option value="fullstack">Full-Stack Overlord</option>
+<option value="web3">Web3 Degenerate (Solidity/Rust)</option>
+<option value="design">UI/UX Architect</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none text-on-surface-variant">arrow_drop_down</span>
+</div>
+</div>
+<div class="mt-4 p-4 bg-primary-container rounded-lg brutal-border flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-space-mono text-label-code text-on-primary-container opacity-80">DETECTED CLASS:</span>
+<span class="font-syne text-title-md text-on-primary-container font-extrabold uppercase" id="dynamic-class">AWAITING INPUT...</span>
+</div>
+<span class="material-symbols-outlined text-4xl text-on-primary-container opacity-50">terminal</span>
+</div>
+<div class="mt-8 pt-8 border-t-4 border-surface-container-highest">
+<button id="generateBtn" class="w-full bg-secondary text-on-secondary font-syne font-extrabold text-title-md py-6 rounded-xl brutal-border brutal-shadow brutal-shadow-hover transition-all flex items-center justify-center gap-4 group" type="button">
+<span>GENERATE MY CARD</span>
+<span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="bg-tertiary text-on-tertiary font-space-mono text-label-code px-3 py-1 rounded-full brutal-border brutal-shadow-sm uppercase">Phase 1</span>
+<span class="bg-surface-variant text-on-surface-variant font-space-mono text-label-code px-3 py-1 rounded-full brutal-border brutal-shadow-sm uppercase">Secure connection</span>
+</div>
+</div>
+</main>
+
+<nav class="flex md:hidden fixed bottom-0 left-0 w-full justify-around items-center px-4 py-2 bg-surface-container dark:bg-surface-container-low border-t-4 border-on-surface z-50 pb-safe">
+<button class="flex flex-col items-center justify-center bg-secondary text-on-secondary font-bold p-2 rounded-xl brutal-border brutal-shadow-sm transition-all scale-95 duration-100">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-space-mono text-label-code mt-1">Profile Builder</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-primary-container transition-all rounded-lg">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-space-mono text-label-code mt-1">House Rules</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-primary-container transition-all rounded-lg">
+<span class="material-symbols-outlined">map</span>
+<span class="font-space-mono text-label-code mt-1">Goa Map</span>
+</button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+    const fileInput = document.getElementById('fileInput');
+    const uploadZone = document.getElementById('uploadZone');
+    const previewImg = document.getElementById('previewImg');
+    const uploadPrompt = document.getElementById('uploadPrompt');
+    const removeBtn = document.getElementById('removeBtn');
+    const fileStatus = document.getElementById('fileStatus');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const stackSelect = document.getElementById('stack');
+    const classDisplay = document.getElementById('dynamic-class');
+    const generateBtn = document.getElementById('generateBtn');
+
+    const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+    const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/heic', 'image/heif', 'image/jpg'];
+
+    const classMap = {
+        'frontend': 'UI ALCHEMIST',
+        'backend': 'CORE SORCERER',
+        'fullstack': 'FULL-STACK OVERLORD',
+        'web3': 'CHAIN DEGENERATE',
+        'design': 'PIXEL ARCHITECT'
+    };
+
+    let uploadedDataUrl = null;
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function shakeZone() {
+        uploadZone.classList.add('error-shake');
+        setTimeout(() => uploadZone.classList.remove('error-shake'), 400);
+    }
+
+    // Restore any previously saved draft (so back-navigation from screen 2/3 doesn't lose data)
+    function restoreDraft() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('hhgoa_draft') || 'null');
+            if (!saved) return;
+            if (saved.name) nameInput.value = saved.name;
+            if (saved.email) emailInput.value = saved.email;
+            if (saved.stack) {
+                stackSelect.value = saved.stack;
+                if (classMap[saved.stack]) classDisplay.textContent = classMap[saved.stack];
+            }
+            if (saved.photo) {
+                uploadedDataUrl = saved.photo;
+                setPreview(saved.photo);
+            }
+        } catch (e) { /* ignore corrupt draft */ }
+    }
+
+    function setPreview(dataUrl) {
+        previewImg.src = dataUrl;
+        previewImg.classList.remove('hidden');
+        uploadPrompt.classList.add('hidden');
+        removeBtn.classList.remove('hidden');
+        removeBtn.classList.add('flex');
+        uploadZone.classList.add('has-image');
+    }
+
+    function clearPreview() {
+        uploadedDataUrl = null;
+        previewImg.src = '';
+        previewImg.classList.add('hidden');
+        uploadPrompt.classList.remove('hidden');
+        removeBtn.classList.add('hidden');
+        removeBtn.classList.remove('flex');
+        uploadZone.classList.remove('has-image');
+        fileInput.value = '';
+        fileStatus.textContent = '';
+    }
+
+    function handleFile(file) {
+        if (!file) return;
+
+        const isAcceptedType = ACCEPTED_TYPES.includes(file.type) ||
+            /\.(jpe?g|png|heic|heif)$/i.test(file.name);
+
+        if (!isAcceptedType) {
+            showToast('UNSUPPORTED FORMAT — USE JPG, PNG OR HEIC');
+            shakeZone();
+            return;
+        }
+        if (file.size > MAX_SIZE) {
+            showToast('FILE TOO LARGE — MAX 5MB');
+            shakeZone();
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            uploadedDataUrl = e.target.result;
+            setPreview(uploadedDataUrl);
+            fileStatus.textContent = `✓ ${file.name} (${(file.size / 1024 / 1024).toFixed(1)}MB)`;
+        };
+        reader.onerror = () => {
+            showToast('COULD NOT READ FILE — TRY AGAIN');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    uploadZone.addEventListener('click', (e) => {
+        if (e.target.closest('#removeBtn')) return;
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        handleFile(e.target.files[0]);
+    });
+
+    removeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clearPreview();
+    });
+
+    ['dragenter', 'dragover'].forEach(evt => {
+        uploadZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadZone.classList.add('drag-over');
+        });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+        uploadZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadZone.classList.remove('drag-over');
+        });
+    });
+    uploadZone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer.files[0];
+        handleFile(file);
+    });
+
+    stackSelect.addEventListener('change', (e) => {
+        const selected = e.target.value;
+        if (classMap[selected]) {
+            classDisplay.textContent = classMap[selected];
+            classDisplay.classList.add('text-tertiary-container', 'dark:text-tertiary');
+            setTimeout(() => {
+                classDisplay.classList.remove('text-tertiary-container', 'dark:text-tertiary');
+            }, 300);
+        }
+    });
+
+    generateBtn.addEventListener('click', () => {
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const stack = stackSelect.value;
+
+        if (!uploadedDataUrl) {
+            showToast('UPLOAD A PHOTO FIRST');
+            shakeZone();
+            return;
+        }
+        if (!name) {
+            showToast('ENTER YOUR NAME / HANDLE');
+            nameInput.focus();
+            return;
+        }
+        if (!stack) {
+            showToast('SELECT YOUR PRIMARY STACK');
+            stackSelect.focus();
+            return;
+        }
+
+        const payload = {
+            name,
+            email,
+            stack,
+            builderClass: classMap[stack] || 'BUILDER',
+            photo: uploadedDataUrl
+        };
+
+        localStorage.setItem('hhgoa_draft', JSON.stringify(payload));
+
+        generateBtn.disabled = true;
+        generateBtn.querySelector('span').textContent = 'LOADING...';
+
+        // Navigate to Screen 2 (template picker)
+        window.location.href = 'screen2.html';
+    });
+
+    restoreDraft();
+})();
+</script>
+</body></html>
